@@ -9,7 +9,7 @@ const NAMES: Record<string, string> = {
 };
 
 export default async (req: Request, context: Context) => {
-  const topic = context.params.topic;
+  const topic = (new URL(req.url).pathname.match(/feed-([a-z-]+)\.xml$/) || [])[1] || "";
   if (!NAMES[topic]) return new Response("Not found", { status: 404 });
   const origin = new URL(req.url).origin;
   const res = await fetch(`${origin}/pins/schedule.json`);
@@ -40,4 +40,12 @@ ${items}
   return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=900" } });
 };
 
-export const config: Config = { path: "/pins/feed-:topic.xml" };
+export const config: Config = {
+  path: [
+    "/pins/feed-pulling-away.xml",
+    "/pins/feed-breakups-and-healing.xml",
+    "/pins/feed-overthinking.xml",
+    "/pins/feed-self-worth.xml",
+    "/pins/feed-reflections.xml",
+  ],
+};
