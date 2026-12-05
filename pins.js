@@ -6,7 +6,7 @@ const path = require("path");
 const Image = require("@11ty/eleventy-img");
 
 const W = 1000, H = 1500;
-const START = Date.parse("2026-12-08T05:00:00Z"); // first pin: 8 Dec 2026, 09:00 Dubai
+const START = Date.parse("2026-12-04T05:00:00Z"); // first pins released at launch (one per board), 09:00 Dubai
 const SLOTS_UTC = [5, 10, 16]; // 09:00, 14:00, 20:00 Dubai
 const OUT = "_site/pins";
 
