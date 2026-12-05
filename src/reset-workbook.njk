@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: The 7-Day Emotional Reset (Workbook)
+permalink: /reset/workbook/
+eleventyExcludeFromCollections: true
+noindex: true
+---
+<article class="nvy-workbook">
+	<header class="nvy-wb-cover">
+		<div class="nvy-eyebrow">Navyaa</div>
+		<h1 class="nvy-serif">{{ reset.title }}</h1>
+		<p class="nvy-serif" style="font-style:italic; font-size:22px;">{{ reset.subtitle }}</p>
+		<p class="nvy-sans">{{ reset.intro }}</p>
+		<p class="nvy-sans nvy-wb-noprint"><a class="nvy-btn" href="/downloads/navyaa-7-day-emotional-reset.pdf">Download the PDF</a></p>
+	</header>
+	{% for d in reset.days %}
+	<section class="nvy-wb-day">
+		<div class="nvy-eyebrow">Day {{ loop.index }}</div>
+		<h2 class="nvy-serif">{{ d.theme }}</h2>
+		<p class="nvy-serif nvy-wb-reflection">{{ d.reflection }}</p>
+		<h3 class="nvy-sans">Write about it</h3>
+		<ol>{% for q in d.prompts %}<li class="nvy-serif">{{ q }}<div class="nvy-wb-lines"></div></li>{% endfor %}</ol>
+		<h3 class="nvy-sans">Try this today</h3>
+		<p class="nvy-sans">{{ d.practice }}</p>
+		<p class="nvy-sans nvy-wb-essay">Go deeper: <a class="nvy-link" href="https://navyaa.blog{{ d.essay.url }}">{{ d.essay.title }}</a></p>
+	</section>
+	{% endfor %}
+	<footer class="nvy-wb-day">
+		<p class="nvy-sans">{{ reset.closing }}</p>
+		<p class="nvy-serif" style="font-size:22px; font-style:italic;">{{ reset.signoff }}</p>
+		<p class="nvy-sans" style="font-size:13px; color:#5F5B55;">More essays at navyaa.blog</p>
+	</footer>
+</article>

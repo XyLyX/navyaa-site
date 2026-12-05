@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: The 7-Day Emotional Reset
+seo_title: "The 7-Day Emotional Reset: A Free Journaling Workbook | Navyaa"
+meta_description: "A free 7-day journaling workbook for overthinking, letting go and self-worth. Seven short reflections, journal prompts and gentle practices from Navyaa."
+permalink: /reset/
+eleventyExcludeFromCollections: true
+---
+<section class="nvy-reset-hero">
+	<div class="nvy-reset-hero-text">
+		<div class="nvy-eyebrow" style="color:#E9DDD5;">Free workbook</div>
+		<h1 class="nvy-serif">{{ reset.title }}</h1>
+		<p>{{ reset.subtitle }}. Seven days, seven small doors: a reflection, journal prompts and one gentle practice for each day.</p>
+		<form class="nvy-newsletter-row" action="https://app.kit.com/forms/9891568/subscriptions" method="post">
+			<input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" required>
+			<button type="submit" class="nvy-btn">SEND ME THE WORKBOOK</button>
+		</form>
+		<p style="font-size:12.5px; color:#B5A99A;">You'll also get the Navyaa Letter. One thoughtful email, no noise. Unsubscribe anytime.</p>
+	</div>
+</section>
+<section class="nvy-section" style="max-width:860px; margin:0 auto;">
+	<div class="nvy-eyebrow">What's inside</div>
+	<div class="nvy-reset-days">
+		{% for d in reset.days %}
+		<div class="nvy-reset-day"><span class="nvy-serif">Day {{ loop.index }}</span><span class="nvy-sans">{{ d.theme }}</span></div>
+		{% endfor %}
+	</div>
+	<p class="nvy-serif" style="font-size:21px; line-height:1.6;">{{ reset.intro }}</p>
+</section>

@@ -130,6 +130,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/downloads": "downloads" });
   eleventyConfig.addPassthroughCopy({ "admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
@@ -163,6 +164,15 @@ module.exports = function (eleventyConfig) {
     const sameCluster = real ? others.filter((p) => p.data.cluster === cluster) : [];
     const samePillar = others.filter((p) => p.data.pillar === pillar && !sameCluster.includes(p));
     return sameCluster.concat(samePillar).slice(0, n);
+  });
+
+  // Pinterest pins: plan + render branded images, exposed for /pins/schedule.json
+  eleventyConfig.addCollection("pins", async (api) => {
+    const { planPins, renderPins } = require("./pins.js");
+    const posts = api.getFilteredByGlob("src/posts/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date);
+    const pins = planPins(posts);
+    await renderPins(pins);
+    return pins;
   });
 
   eleventyConfig.addCollection("posts", (api) =>

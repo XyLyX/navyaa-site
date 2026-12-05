@@ -1,0 +1,58 @@
+{
+  "title": "The 7-Day Emotional Reset",
+  "subtitle": "A quiet workbook for when your heart and your head need a little room",
+  "intro": "This is not a programme and there is nothing to fix. It is seven small doors, one for each day. Each day has a short reflection, a few questions to write about, and one gentle thing to try. Take ten minutes, or take an hour. Skip a day if you need to. The only rule is honesty, with yourself first.",
+  "days": [
+    {
+      "theme": "Notice the voice",
+      "reflection": "There is a voice that whispers at 2 a.m. It sounds reasonable, even wise, and that is exactly why we obey it. Before you can quiet it, you have to hear it clearly. Today is only about listening.",
+      "prompts": ["What does the voice in my head say most often when I can't sleep?", "Whose voice does it sound like?", "If a friend said this to me out loud, would I believe them?"],
+      "practice": "Write the loudest thought down, word for word. Then read it back once, slowly, as if someone else wrote it.",
+      "essay": { "title": "The Voice That Won't Let Me Quit", "url": "/the-voice-that-wont-let-me-quit/" }
+    },
+    {
+      "theme": "Name what you're holding on to",
+      "reflection": "Letting go is not an act of anger, and it is not forgetting. It is a choice to stop carrying something that keeps asking more of you than it gives. You can't put something down until you can name it.",
+      "prompts": ["What am I still waiting for?", "What am I afraid will happen if I release it?", "What would I have more room for if I let it go?"],
+      "practice": "Write one sentence that begins: \"I am ready to stop carrying…\" You don't have to mean it fully yet. Just write it.",
+      "essay": { "title": "Letting Go: Finding Peace in Absence", "url": "/finding-peace-in-absence/" }
+    },
+    {
+      "theme": "When someone pulls away",
+      "reflection": "When someone drifts, the silence fills up with stories, and most of them are about us: what we did, what we lack. Very often their distance is about their own weather, not your worth. Today, separate what you know from what you fear.",
+      "prompts": ["What do I actually know about why they pulled away?", "What story have I been telling myself instead?", "What do I need right now that doesn't depend on their reply?"],
+      "practice": "Make two columns: \"Facts\" and \"Fears\". Fill both honestly. Notice which one is longer.",
+      "essay": { "title": "Understanding Why People Pull Away in Relationships", "url": "/why-people-pull-away-in-relationships-7-reasons-and-what-to-do/" }
+    },
+    {
+      "theme": "Take your peace back",
+      "reflection": "Every high expectation we hold of someone else is a remote control we hand to them. They don't always know they're holding it. Taking your peace back doesn't mean expecting nothing from anyone. It means your calm no longer waits on their promises.",
+      "prompts": ["Whose promise is my peace waiting on right now?", "What would I do today if I stopped waiting?", "Where do I need a boundary that I've been avoiding?"],
+      "practice": "Choose one small thing you've been waiting on someone else for, and do it yourself, or decide to let it go.",
+      "essay": { "title": "Stop Outsourcing Your Peace to Other People's Promises", "url": "/stop-outsourcing-your-peace/" }
+    },
+    {
+      "theme": "Close the ledger",
+      "reflection": "Some of us keep a quiet ledger: what we gave, what came back, what we're still owed. It feels like fairness, but it keeps the wound open. You are more than the sum of what you gave or failed to give.",
+      "prompts": ["What am I still keeping score of?", "What would it cost me to stop counting?", "What did I give that I'm actually proud of, whatever came back?"],
+      "practice": "Write the last entry in the ledger, then draw a line under it. Above the line, write: \"Paid in full.\"",
+      "essay": { "title": "The Column I Kept in the Dark", "url": "/the-column-i-kept-in-the-dark/" }
+    },
+    {
+      "theme": "Sit with yourself",
+      "reflection": "Loneliness often feels like an empty room. But there is always one guest who never leaves, and that is you. Today is about learning to be decent company for the person you spend every hour with.",
+      "prompts": ["When I'm alone, what do I reach for to avoid the quiet?", "What do I like about my own company?", "What would I say to myself if I were my own closest friend?"],
+      "practice": "Spend fifteen minutes alone with no phone, music or screen. Afterwards, write three words for how it felt.",
+      "essay": { "title": "The Guest Who Never Leaves", "url": "/the-guest-who-never-leaves/" }
+    },
+    {
+      "theme": "Find the still point",
+      "reflection": "Stillness is not the absence of noise. It is the place inside you that the noise doesn't reach. You've visited it this week, a little each day. Today, look back at the ground you've covered and choose what to carry forward.",
+      "prompts": ["Which day this week stayed with me most, and why?", "What is one thing I will stop doing?", "What is one thing I will keep doing for myself?"],
+      "practice": "Write yourself a short letter to open in thirty days. Tell that future you what you learned this week.",
+      "essay": { "title": "Finding Stillness in a Chaotic World", "url": "/how-to-find-peace-when-life-feels-overwhelming/" }
+    }
+  ],
+  "closing": "If this week opened something heavier than a workbook can hold, please talk to someone you trust or a qualified counsellor. Reaching out is not weakness. It is the bravest kind of honesty.",
+  "signoff": "With you, Navvyn"
+}

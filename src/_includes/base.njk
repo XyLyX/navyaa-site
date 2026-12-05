@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ seo_title or title or "Navyaa" }}{% if title and not seo_title %} — Navyaa{% endif %}</title>
 <meta name="description" content="{{ meta_description or excerpt or 'Navyaa — essays on Love, Self, Life and Soul, and the honest truth in between.' }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="https://navyaa.blog{{ page.url }}">
 <meta property="og:title" content="{{ seo_title or title or 'Navyaa' }}">
 <meta property="og:description" content="{{ meta_description or excerpt or 'Navyaa — essays on Love, Self, Life and Soul, and the honest truth in between.' }}">

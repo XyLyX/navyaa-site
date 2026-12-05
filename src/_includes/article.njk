@@ -69,7 +69,7 @@ layout: base.njk
 </div>
 {% endif %}
 
-{% set midSignup %}<aside class="nvy-mid-signup" aria-label="Newsletter sign-up"><div class="nvy-eyebrow">The Navyaa Letter</div><p>If this is landing, you might like the next one in your inbox. One thoughtful email. No noise.</p><form class="nvy-newsletter-row" action="https://app.kit.com/forms/9891568/subscriptions" method="post"><input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" required><button type="submit" class="nvy-btn">SUBSCRIBE</button></form></aside>{% endset %}
+{% set midSignup %}<aside class="nvy-mid-signup" aria-label="Newsletter sign-up"><div class="nvy-eyebrow">Free: The 7-Day Emotional Reset</div><p>If this is landing, take it further. Seven short reflections and journal prompts, free when you join the Navyaa Letter. <a href="/reset/" class="nvy-link">What's inside &rarr;</a></p><form class="nvy-newsletter-row" action="https://app.kit.com/forms/9891568/subscriptions" method="post"><input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" required><button type="submit" class="nvy-btn">SUBSCRIBE</button></form></aside>{% endset %}
 <div class="nvy-article-body nvy-sans">
 	{{ content | midInsert(midSignup) | safe }}
 </div>

@@ -7,7 +7,7 @@
 [[plugins]]
   package = "netlify-plugin-cache"
   [plugins.inputs]
-    paths = [ "_site/img", ".cache" ]
+    paths = [ "_site/img", "_site/pins", ".cache" ]
 
 [[headers]]
   for = "/*"
