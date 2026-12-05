@@ -5,7 +5,7 @@ layout: base.njk
 {% if secondary_mood %}{% set moods = [mood, secondary_mood] %}{% endif %}
 
 <div class="nvy-article-header">
-	{% if pillar %}<div class="nvy-tag"><a href="/{{ pillar | slugify }}/" class="nvy-link">{{ pillar }}</a>{% for c in site.clusters %}{% if c.name == cluster %} &middot; <a href="/topics/{{ c.slug }}/" class="nvy-link">{{ c.name }}</a>{% endif %}{% endfor %}</div>{% endif %}
+	{% if pillar %}<div class="nvy-tag" data-pillar="{{ pillar }}"><a href="/{{ pillar | slugify }}/" class="nvy-link">{{ pillar }}</a>{% for c in site.clusters %}{% if c.name == cluster %} &middot; <a href="/topics/{{ c.slug }}/" class="nvy-link">{{ c.name }}</a>{% endif %}{% endfor %}</div>{% endif %}
 	<h1 class="nvy-serif">{{ title }}</h1>
 	{% if subhead %}<p class="subhead">{{ subhead }}</p>{% endif %}
 	<div class="nvy-sans" style="font-size:13px; letter-spacing:0.5px; color: #5F5B55;">
@@ -154,7 +154,7 @@ layout: base.njk
 		{% for p in relatedPosts %}
 		<a class="nvy-card" href="{{ p.url }}" style="display:flex; flex-direction:column; gap:12px;">
 			<div class="nvy-card-img">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.title }}" loading="lazy">{% endif %}</div>
-			<div class="nvy-tag">{{ p.data.pillar }}</div>
+			<div class="nvy-tag" data-pillar="{{ p.data.pillar }}">{{ p.data.pillar }}</div>
 			<h3 class="nvy-serif">{{ p.data.title }}</h3>
 		</a>
 		{% endfor %}

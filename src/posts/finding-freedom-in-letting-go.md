@@ -29,6 +29,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Contemplative\",\"secondary_mood\
   sometimes, letting go can lead to personal freedom and
   understanding.\"}],\"link_placements\":[]}"
 pillar: Love
+cluster: Breakups & Healing
 mood: Contemplative
 secondary_mood: Melancholic
 intensity: 7

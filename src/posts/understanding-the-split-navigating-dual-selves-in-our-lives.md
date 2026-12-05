@@ -24,6 +24,7 @@ ai_assist: '{"category":"Self","mood":"Reflective","secondary_mood":"Contemplati
   integrating our dual selves starts with small, honest moments of vulnerability
   and self-acceptance.","faq":[],"link_placements":[]}'
 pillar: Self
+cluster: Overthinking
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

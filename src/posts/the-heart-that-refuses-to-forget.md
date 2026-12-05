@@ -32,7 +32,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Contemplative\",\"secondary_mood\
   and understanding that healing is a personal journey that takes
   time.\"}],\"link_placements\":[]}"
 pillar: Love
-cluster: None
+cluster: Breakups & Healing
 mood: Contemplative
 secondary_mood: Nostalgic
 intensity: 8

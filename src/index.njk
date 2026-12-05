@@ -24,6 +24,21 @@ eleventyExcludeFromCollections: true
 </section>
 {% endif %}
 
+<section class="nvy-section nvy-feelings">
+	<div class="nvy-eyebrow">Start with what you're carrying</div>
+	<h2 class="nvy-serif" style="font-size:34px; line-height:1.2; font-weight:500;">What's on your mind right now?</h2>
+	<div class="nvy-feelings-grid">
+		{% for c in site.clusters %}
+		{% set n = (collections.posts | where("cluster", c.name)).length %}
+		<a class="nvy-feeling" href="/topics/{{ c.slug }}/">
+			<h3 class="nvy-serif">{{ c.name }}</h3>
+			<p class="nvy-sans">{{ c.intro.split(". ")[0] }}.</p>
+			<span class="nvy-sans nvy-feeling-more">{% if n %}{{ n }} essay{% if n != 1 %}s{% endif %} &rarr;{% else %}Explore &rarr;{% endif %}</span>
+		</a>
+		{% endfor %}
+	</div>
+</section>
+
 <section class="nvy-section">
 	<div class="nvy-eyebrow">Explore Navyaa</div>
 	<div class="nvy-explore-grid">
@@ -44,21 +59,7 @@ eleventyExcludeFromCollections: true
 	</div>
 </section>
 
-{% if featured %}
-<section class="nvy-featured">
-	<div class="nvy-featured-text">
-		<div class="nvy-eyebrow" style="color:#B5A99A;">Featured Essay</div>
-		<h2 class="nvy-serif">{{ featured.data.title }}</h2>
-		<div class="nvy-sans" style="font-size:12.5px; letter-spacing:0.5px; color:#B5A99A;">
-			{{ featured.date | dateFmt("LLLL d, yyyy") }} &middot; {{ featured.templateContent | readingTime }} min read
-		</div>
-		<a href="{{ featured.url }}" class="nvy-sans" style="color:#F7F4EE; font-size:13px; border-bottom:1px solid #F7F4EE; padding-bottom:2px; width:fit-content;">Read the essay &rarr;</a>
-	</div>
-	<div class="nvy-featured-img">
-		{% if featured.data.image %}<img src="{{ featured.data.image }}" alt="{{ featured.data.title }}">{% endif %}
-	</div>
-</section>
-{% endif %}
+
 
 {% if latest.length %}
 <section class="nvy-section">
@@ -70,7 +71,7 @@ eleventyExcludeFromCollections: true
 		{% for p in latest %}
 		<a class="nvy-card" href="{{ p.url }}" style="display:flex; flex-direction:column; gap:16px;">
 			<div class="nvy-card-img">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.title }}">{% endif %}</div>
-			<div class="nvy-tag">{{ p.data.pillar }}</div>
+			<div class="nvy-tag" data-pillar="{{ p.data.pillar }}">{{ p.data.pillar }}</div>
 			<h3 class="nvy-serif">{{ p.data.title }}</h3>
 			<p>{{ p.data.excerpt }}</p>
 			<div class="meta">{{ p.date | dateFmt("LLLL d, yyyy") }} &middot; {{ p.templateContent | readingTime }} min read</div>
@@ -103,14 +104,14 @@ eleventyExcludeFromCollections: true
 			<a class="nvy-most-read-row" href="{{ p.url }}">
 				<div class="num">{{ loop.index | pad2 }}</div>
 				<div class="title">{{ p.data.title }}</div>
-				<div class="nvy-tag">{{ p.data.pillar }}</div>
+				<div class="nvy-tag" data-pillar="{{ p.data.pillar }}">{{ p.data.pillar }}</div>
 			</a>
 			{% endfor %}
 		</div>
 	</div>
 	<div class="nvy-why">
 		<div class="scrim"></div>
-		<div class="nvy-eyebrow" style="color:#B5A99A;">Why Navyaa Exists</div>
+		<div class="nvy-eyebrow" style="color:#E9DDD5;">Why Navyaa Exists</div>
 		<h2 class="nvy-serif">For the thoughts we rarely say out loud.</h2>
 		<a href="/about/" class="nvy-sans" style="color:#F7F4EE; font-size:13px; border-bottom:1px solid #F7F4EE; padding-bottom:2px; width:fit-content;">Read our story &rarr;</a>
 	</div>

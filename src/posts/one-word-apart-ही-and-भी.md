@@ -35,7 +35,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Reflective\",\"secondary_mood\":\
   any one person, and begin to build your life on multiple supports—work,
   friends, your own company.\"}],\"link_placements\":[]}"
 pillar: Love
-cluster: None
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Melancholic
 intensity: 8

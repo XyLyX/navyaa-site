@@ -5,6 +5,7 @@ slug: the-voice-that-wont-let-me-quit
 image: /images/uploads/gemini_generated_image_7z73627z73627z73.jpg
 pin_image: /images/uploads/gemini_generated_image_8l9cdk8l9cdk8l9c.jpg
 pillar: Self
+cluster: Overthinking
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

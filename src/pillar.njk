@@ -12,7 +12,7 @@ title: "{{ pillar }}"
 {% set featured = posts[0] %}
 
 <div class="nvy-cat-intro">
-	<div class="nvy-tag" style="color:#6E3035;">{{ pillar }}</div>
+	<div class="nvy-tag" data-pillar="{{ pillar }}">{{ pillar }}</div>
 	<h1 class="nvy-serif">Essays on {{ pillar }}. {{ pillarSubs[pillar] }}.</h1>
 </div>
 

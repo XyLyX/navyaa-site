@@ -32,6 +32,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Contemplative\",\"secondary_mood\
   filtering relationships based on stability and
   uncertainty.\"}],\"link_placements\":[]}"
 pillar: Love
+cluster: Pulling Away
 mood: Contemplative
 secondary_mood: Melancholic
 intensity: 8

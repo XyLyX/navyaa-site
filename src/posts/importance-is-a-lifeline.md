@@ -36,7 +36,7 @@ ai_assist: "{\"category\":\"Self\",\"mood\":\"Reflective\",\"secondary_mood\":\
   your body, setting boundaries, and interrupting negative self-talk with
   kindness.\"}],\"link_placements\":[]}"
 pillar: Self
-cluster: None
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Hopeful
 intensity: 8

@@ -19,7 +19,7 @@ eleventyExcludeFromCollections: true
 		<a class="nvy-archive-row nvy-sans" href="{{ post.url }}">
 			<span class="date">{{ post.date | dateFmt("LLL d") | upper }}</span>
 			<span class="title nvy-serif">{{ post.data.title }}</span>
-			<span class="nvy-tag">{{ post.data.pillar }}</span>
+			<span class="nvy-tag" data-pillar="{{ post.data.pillar }}">{{ post.data.pillar }}</span>
 		</a>
 	{% endfor %}
 	</div>

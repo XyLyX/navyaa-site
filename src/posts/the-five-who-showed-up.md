@@ -5,6 +5,7 @@ slug: the-five-who-showed-up
 image: /images/uploads/gemini_generated_image_2t27rc2t27rc2t27.jpg
 pin_image: /images/uploads/gemini_generated_image_ckruzickruzickru.jpg
 pillar: Self
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

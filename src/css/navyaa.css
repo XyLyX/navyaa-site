@@ -115,7 +115,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-most-read-row { display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-bottom: 1px solid #D8D1C8; }
 .nvy-most-read-row .num { font-size: 20px; color: #6E3035; width: 28px; font-family: 'Cormorant Garamond', Georgia, serif; }
 .nvy-most-read-row .title { font-size: 18px; flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; }
-.nvy-why { position: relative; flex: 1 1 45%; min-height: 320px; padding: 64px 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: hidden; }
+.nvy-why { background: linear-gradient(150deg, #151515 0%, #3F4738 100%); position: relative; flex: 1 1 45%; min-height: 320px; padding: 64px 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: hidden; }
 .nvy-why img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nvy-why .scrim { position: absolute; inset: 0; background: rgba(21,21,21,0.42); }
 .nvy-why > * { position: relative; }
@@ -241,7 +241,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 }
 
 /* Key takeaway callout */
-.nvy-takeaway { max-width: 720px; margin: 8px auto 32px; padding: 20px 24px; background: #EFE9E0; border-left: 3px solid #6E3035; }
+.nvy-takeaway { max-width: 720px; margin: 40px auto 8px; padding: 20px 24px; background: #EFE9E0; border-left: 3px solid #6E3035; }
 .nvy-takeaway p { margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: #151515; }
 /* Essays archive */
 .nvy-archive-year { font-size: 28px; margin: 40px 0 12px; }
@@ -262,3 +262,47 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-topic-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .nvy-topic-links a { padding: 8px 14px; border: 1px solid #D8D1C8; font-size: 13px; }
 .nvy-topic-links a:hover { border-color: #6E3035; color: #6E3035; }
+
+/* Pillar colours: tags, menu and topic accents only, never backgrounds */
+:root { --love: #6E3035; --self: #3F4738; --life: #7A5A2E; --soul: #33405E; }
+.nvy-tag[data-pillar="Love"], .nvy-tag[data-pillar="Love"] a { color: var(--love); }
+.nvy-tag[data-pillar="Self"], .nvy-tag[data-pillar="Self"] a { color: var(--self); }
+.nvy-tag[data-pillar="Life"], .nvy-tag[data-pillar="Life"] a { color: var(--life); }
+.nvy-tag[data-pillar="Soul"], .nvy-tag[data-pillar="Soul"] a { color: var(--soul); }
+
+/* "What's on your mind" topic row */
+.nvy-feelings { border-bottom: 1px solid #D8D1C8; }
+.nvy-feelings-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.nvy-feeling { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: 1px solid #D8D1C8; border-top: 3px solid #6E3035; background: #FBF9F5; transition: border-color .2s, transform .2s; }
+.nvy-feeling:hover { border-color: #6E3035; transform: translateY(-2px); }
+.nvy-feeling h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.nvy-feeling p { font-size: 14px; line-height: 1.6; color: #5F5B55; flex: 1; }
+.nvy-feeling-more { font-size: 13px; color: #6E3035; }
+
+/* Mobile menu (hidden on desktop) */
+.nvy-menu { display: none; position: relative; }
+.nvy-menu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 9px; }
+.nvy-menu summary::-webkit-details-marker { display: none; }
+.nvy-menu summary span { display: block; height: 1.5px; background: #151515; }
+.nvy-menu-panel { position: absolute; right: 0; top: 48px; z-index: 50; width: 240px; background: #F7F4EE; border: 1px solid #D8D1C8; box-shadow: 0 12px 32px rgba(21,21,21,.12); padding: 14px 20px; display: flex; flex-direction: column; }
+.nvy-menu-panel a { padding: 9px 0; font-size: 15px; color: #151515; }
+.nvy-menu-panel a[data-pillar] { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; }
+.nvy-menu-panel hr { border: 0; border-top: 1px solid #D8D1C8; margin: 8px 0; }
+
+/* Reading progress */
+.nvy-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: #6E3035; transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+
+@media (max-width: 1100px) {
+  .nvy-feelings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .nvy-hr-link { display: none; }
+  .nvy-menu { display: block; }
+  .nvy-header-right { gap: 10px; }
+  .nvy-logo { font-size: 20px; letter-spacing: 4px; }
+  .nvy-feelings-grid { grid-template-columns: 1fr; }
+  .nvy-article-body { font-size: 18px; padding-left: 24px; padding-right: 24px; }
+  .nvy-article-hero { width: calc(100% - 48px); height: 300px; }
+  .nvy-takeaway { margin-left: 24px; margin-right: 24px; }
+  body { overflow-x: hidden; }
+}

@@ -30,6 +30,7 @@ ai_assist: '{"category":"Self","mood":"Reflective","secondary_mood":"Contemplati
   responding to life’s demands without consciously choosing your path, leading
   to a drift from your true self."}],"link_placements":[]}'
 pillar: Self
+cluster: Overthinking
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

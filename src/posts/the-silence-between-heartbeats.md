@@ -31,7 +31,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Melancholic\",\"secondary_mood\":\
   memories fades but the impact on your identity
   remains.\"}],\"link_placements\":[]}"
 pillar: Love
-cluster: None
+cluster: Breakups & Healing
 mood: Melancholic
 secondary_mood: Reflective
 intensity: 8

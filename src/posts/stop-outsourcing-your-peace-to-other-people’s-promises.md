@@ -5,6 +5,7 @@ slug: stop-outsourcing-your-peace
 image: /images/uploads/gemini_generated_image_9yhth09yhth09yht.jpg
 pin_image: /images/uploads/gemini_generated_image_svt1fwsvt1fwsvt1.jpg
 pillar: Self
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Hopeful
 intensity: 7

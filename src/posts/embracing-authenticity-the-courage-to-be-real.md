@@ -3,6 +3,7 @@ title: "Embracing Authenticity: The Courage to Be Real"
 date: "2026-01-02"
 slug: "embracing-authenticity-the-courage-to-be-real"
 pillar: "Self"
+cluster: Self-worth
 mood: "Reflective"
 secondary_mood: "Restless"
 intensity: 5

@@ -32,6 +32,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Reflective\",\"secondary_mood\":\
   recognizing that each connection contributes to your personal
   growth.\"}],\"link_placements\":[]}"
 pillar: Love
+cluster: Breakups & Healing
 mood: Reflective
 secondary_mood: Hopeful
 intensity: 7

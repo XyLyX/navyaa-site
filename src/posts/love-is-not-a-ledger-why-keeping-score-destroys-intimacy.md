@@ -33,7 +33,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Reflective\",\"secondary_mood\":\
   itself is the reward, rather than a means to gain something
   back.\"}],\"link_placements\":[]}"
 pillar: Love
-cluster: None
+cluster: Pulling Away
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

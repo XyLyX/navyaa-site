@@ -5,6 +5,7 @@ slug: i-am-not-asking-you-to-love-me
 image: /images/uploads/gemini_generated_image_j0kcwnj0kcwnj0kc.jpeg
 pin_image: /images/uploads/gemini_generated_image_tg8agytg8agytg8a.jpeg
 pillar: Love
+cluster: Breakups & Healing
 mood: Melancholic
 secondary_mood: Reflective
 intensity: 9

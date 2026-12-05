@@ -3,6 +3,7 @@ title: "The Power of Silence: Reclaiming Your Energy"
 date: "2026-03-12"
 slug: "the-front-row-seat-to-your-downfall-why-i-fell-back"
 pillar: "Self"
+cluster: Self-worth
 mood: "Restless"
 secondary_mood: "Peaceful"
 intensity: 6

@@ -31,6 +31,7 @@ ai_assist: '{"category":"Self","mood":"Contemplative","secondary_mood":"Reflecti
   cultivating self-awareness, embracing solitude, and seeking connections that
   align with your new values."}],"link_placements":[]}'
 pillar: Self
+cluster: Self-worth
 mood: Contemplative
 secondary_mood: Reflective
 intensity: 7

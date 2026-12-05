@@ -30,7 +30,7 @@ ai_assist: "{\"category\":\"Love\",\"mood\":\"Reflective\",\"secondary_mood\":\
   tence\":\"Reflecting on my own experiences, I recognize that the quiet can
   feel like an accusation, as explored in 'The Day He Goes Quiet.'\"}]}"
 pillar: Love
-cluster: None
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

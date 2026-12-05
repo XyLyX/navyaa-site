@@ -3,6 +3,7 @@ title: "The Weight We Carry: Finding Light in the Shadows of Ambition"
 date: "2026-02-18"
 slug: "the-weight-we-carry-finding-light-in-the-shadows-of-ambition"
 pillar: "Self"
+cluster: Overthinking
 mood: "Restless"
 secondary_mood: "Melancholic"
 intensity: 6

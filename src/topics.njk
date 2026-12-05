@@ -21,7 +21,7 @@ eleventyComputed:
 		{% for p in topicPosts %}
 		<a class="nvy-card" href="{{ p.url }}" style="display:flex; flex-direction:column; gap:12px;">
 			<div class="nvy-card-img">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.title }}">{% endif %}</div>
-			<div class="nvy-tag">{{ p.data.pillar }}</div>
+			<div class="nvy-tag" data-pillar="{{ p.data.pillar }}">{{ p.data.pillar }}</div>
 			<h3 class="nvy-serif">{{ p.data.title }}</h3>
 			<p>{{ p.data.excerpt }}</p>
 		</a>

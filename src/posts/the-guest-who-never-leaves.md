@@ -27,7 +27,7 @@ ai_assist: "{\"category\":\"Self\",\"mood\":\"Reflective\",\"secondary_mood\":\
   ourselves, waiting for acknowledgment rather than merely an absence of
   others.\",\"faq\":[],\"link_placements\":[]}"
 pillar: Self
-cluster: None
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Contemplative
 intensity: 7

@@ -68,13 +68,27 @@
       {% for p in pillars %}<a href="/{{ p | slugify }}/">{{ p }}</a>{% endfor %}
     </nav>
     <div class="nvy-header-right">
-      <a href="/start-here/" style="font-size:13px;">Start Here</a>
-      <a href="/essays/" style="font-size:13px;">Essays</a>
-      <a href="/about/" style="font-size:13px;">About</a>
+      <a href="/start-here/" class="nvy-hr-link" style="font-size:13px;">Start Here</a>
+      <a href="/essays/" class="nvy-hr-link" style="font-size:13px;">Essays</a>
+      <a href="/about/" class="nvy-hr-link" style="font-size:13px;">About</a>
       <a href="#newsletter" class="nvy-btn" style="padding:10px 20px; font-size:11.5px;">SUBSCRIBE</a>
+      <details class="nvy-menu">
+        <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+        <nav class="nvy-menu-panel" aria-label="Menu">
+          {% for p in pillars %}<a href="/{{ p | slugify }}/" data-pillar="{{ p }}">{{ p }}</a>{% endfor %}
+          <hr>
+          {% for c in site.clusters %}<a href="/topics/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}
+          <hr>
+          <a href="/start-here/">Start Here</a>
+          <a href="/essays/">All Essays</a>
+          <a href="/about/">About</a>
+        </nav>
+      </details>
     </div>
   </header>
 
+  {% if pillar %}<div class="nvy-progress" aria-hidden="true"></div>
+  <script>(function(){var b=document.querySelector('.nvy-progress');if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}document.addEventListener('scroll',u,{passive:true});u();})();</script>{% endif %}
   {{ content | safe }}
 
   <footer class="nvy-footer">
@@ -84,6 +98,7 @@
         {% for p in pillars %}<a href="/{{ p | slugify }}/">{{ p }}</a>{% endfor %}
         <a href="/about/">About</a>
         <a href="/start-here/">Start Here</a>
+        <a href="/essays/">Essays</a>
       </nav>
       <div class="nvy-footer-social-col">
         <div class="nvy-footer-social">

@@ -38,6 +38,7 @@ ai_assist: '{"category":"Love","mood":"Reflective","secondary_mood":"Hopeful","i
   needing space is a healthy part of maintaining your own well-being and the
   relationship."}],"link_placements":[]}'
 pillar: Love
+cluster: Pulling Away
 mood: Reflective
 secondary_mood: Hopeful
 intensity: 7

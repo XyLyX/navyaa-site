@@ -5,6 +5,7 @@ slug: the-column-i-kept-in-the-dark
 image: /images/uploads/gemini_generated_image_l86cfdl86cfdl86c.jpeg
 pin_image: /images/uploads/gemini_generated_image_tg8gjrtg8gjrtg8g.jpeg
 pillar: Self
+cluster: Self-worth
 mood: Reflective
 secondary_mood: Melancholic
 intensity: 8
