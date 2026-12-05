@@ -250,3 +250,15 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-archive-row .title { font-size: 19px; flex: 1; }
 .nvy-archive-row:hover .title { color: #6E3035; }
 @media (max-width: 720px) { .nvy-archive-row { flex-wrap: wrap; } }
+
+/* Images inside essays keep their proportions */
+.nvy-article-body img { max-width: 100%; height: auto; }
+/* Mid-essay newsletter */
+.nvy-mid-signup { margin: 36px 0; padding: 24px 26px; background: #EFE9E0; border-top: 2px solid #6E3035; }
+.nvy-mid-signup p { font-size: 15px; line-height: 1.6; margin: 8px 0 4px; }
+.nvy-mid-signup .nvy-newsletter-row input { background: #FFFFFF; border: 1px solid #D8D1C8; }
+.nvy-mid-signup .nvy-newsletter-row button { background: #6E3035; color: #F7F4EE; }
+/* Topic hubs */
+.nvy-topic-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.nvy-topic-links a { padding: 8px 14px; border: 1px solid #D8D1C8; font-size: 13px; }
+.nvy-topic-links a:hover { border-color: #6E3035; color: #6E3035; }

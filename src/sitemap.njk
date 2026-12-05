@@ -8,6 +8,9 @@ eleventyExcludeFromCollections: true
   <url><loc>https://navyaa.blog/about/</loc></url>
   <url><loc>https://navyaa.blog/start-here/</loc></url>
   <url><loc>https://navyaa.blog/essays/</loc></url>
+{%- for c in site.clusters %}
+  <url><loc>https://navyaa.blog/topics/{{ c.slug }}/</loc></url>
+{%- endfor %}
 {%- for pillar in pillars %}
   <url><loc>https://navyaa.blog/{{ pillar | lower }}/</loc></url>
 {%- endfor %}

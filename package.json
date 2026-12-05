@@ -12,7 +12,9 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-img": "^4.0.2",
     "@netlify/functions": "^6.0.0",
-    "@types/node": "^26.4.1"
+    "@types/node": "^26.4.1",
+    "netlify-plugin-cache": "^1.0.3"
   }
 }

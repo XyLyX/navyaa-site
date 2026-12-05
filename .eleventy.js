@@ -48,7 +48,62 @@ function trimWords(content, n) {
   return words.slice(0, n).join(" ") + "â€¦";
 }
 
+const Image = require("@11ty/eleventy-img");
+const path = require("path");
+
+// Responsive WebP versions of every <img> (local uploads and old WordPress-hosted images).
+// Downloads remote images at build time, so they end up self-hosted under /img/.
+// If an image fails, the original tag is kept, so a bad image can never break the build.
+async function optimiseImg(tag, isFirst) {
+  const srcM = tag.match(/\ssrc="([^"]+)"/);
+  if (!srcM || /\ssrcset=/.test(tag)) return tag;
+  let src = srcM[1];
+  if (src.startsWith("data:") || src.endsWith(".svg")) return tag;
+  const altM = tag.match(/\salt="([^"]*)"/);
+  const alt = altM ? altM[1] : "";
+  const input = src.startsWith("http") ? src : path.join("src", decodeURI(src));
+  let attrs = `loading="${isFirst ? "eager" : "lazy"}" decoding="async"${isFirst ? ' fetchpriority="high"' : ""}`;
+  try {
+    const nameBase = (slugify(alt || path.basename(src).replace(/\.[a-z]+$/i, "")) || "image").slice(0, 60);
+    const meta = await Image(input, {
+      widths: [480, 960, 1600],
+      formats: ["webp"],
+      outputDir: "_site/img/",
+      urlPath: "/img/",
+      cacheOptions: { duration: "30d" },
+      filenameFormat: (id, s, width, format) => `${nameBase}-${id.slice(0, 6)}-${width}.${format}`,
+    });
+    const set = meta.webp;
+    const mid = set.find((i) => i.width >= 960) || set[set.length - 1];
+    const srcset = set.map((i) => i.srcset).join(", ");
+    attrs += ` srcset="${srcset}" sizes="${isFirst ? "100vw" : "(max-width: 720px) 100vw, 50vw"}" width="${mid.width}" height="${mid.height}"`;
+    tag = tag.replace(srcM[0], ` src="${mid.url}"`);
+  } catch (e) {
+    console.warn(`[img] kept original for ${src}: ${e.message}`);
+  }
+  return tag.replace(/<img/, `<img ${attrs}`);
+}
+
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addTransform("optimise-images", async function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || (this.page.outputPath || "").includes("/admin/")) return content;
+    const tags = content.match(/<img\b[^>]*>/g);
+    if (!tags) return content;
+    const out = [];
+    for (let i = 0; i < tags.length; i++) out.push(await optimiseImg(tags[i], i === 0));
+    let i = 0;
+    return content.replace(/<img\b[^>]*>/g, () => out[i++]);
+  });
+
+  // Insert HTML after the middle paragraph (only in essays with 6+ paragraphs).
+  eleventyConfig.addFilter("midInsert", (html, insert) => {
+    const parts = String(html || "").split("</p>");
+    const n = parts.length - 1;
+    if (n < 6) return html;
+    const at = Math.floor(n / 2);
+    return parts.slice(0, at).join("</p>") + "</p>" + insert + parts.slice(at).join("</p>");
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "admin": "admin" });

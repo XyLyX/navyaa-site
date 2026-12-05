@@ -3,6 +3,12 @@
   publish = "_site"
   functions = "netlify/functions"
 
+# Keep optimised images and downloaded originals between builds (faster deploys)
+[[plugins]]
+  package = "netlify-plugin-cache"
+  [plugins.inputs]
+    paths = [ "_site/img", ".cache" ]
+
 [[headers]]
   for = "/*"
   [headers.values]

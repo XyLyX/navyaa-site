@@ -1,0 +1,46 @@
+---
+layout: base.njk
+eleventyExcludeFromCollections: true
+pagination:
+  data: site.clusters
+  size: 1
+  alias: topic
+permalink: "/topics/{{ topic.slug }}/"
+eleventyComputed:
+  title: "{{ topic.name }}"
+  seo_title: "{{ topic.name }}: Essays | Navyaa"
+  meta_description: "{{ topic.intro }}"
+---
+{% set topicPosts = collections.posts | where("cluster", topic.name) %}
+<section class="nvy-section" style="max-width:960px; margin:0 auto;">
+	<div class="nvy-eyebrow">Topic</div>
+	<h1 class="nvy-serif" style="font-size:44px; line-height:1.15;">{{ topic.name }}</h1>
+	<p class="nvy-serif" style="font-size:21px; line-height:1.6; max-width:720px;">{{ topic.intro }}</p>
+	{% if topicPosts.length %}
+	<div class="nvy-card-grid">
+		{% for p in topicPosts %}
+		<a class="nvy-card" href="{{ p.url }}" style="display:flex; flex-direction:column; gap:12px;">
+			<div class="nvy-card-img">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.title }}">{% endif %}</div>
+			<div class="nvy-tag">{{ p.data.pillar }}</div>
+			<h3 class="nvy-serif">{{ p.data.title }}</h3>
+			<p>{{ p.data.excerpt }}</p>
+		</a>
+		{% endfor %}
+	</div>
+	{% else %}
+	<p class="nvy-sans" style="color:#5F5B55;">New essays on this topic are on the way.</p>
+	{% endif %}
+	<div class="nvy-topic-links nvy-sans" style="margin-top:24px;">{% for c in site.clusters %}{% if c.slug != topic.slug %}<a href="/topics/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}<a href="/essays/">All essays</a></div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ topic.name | dump | safe }},
+  "description": {{ topic.intro | dump | safe }},
+  "url": "https://navyaa.blog/topics/{{ topic.slug }}/",
+  "mainEntity": { "@type": "ItemList", "itemListElement": [
+    {% for p in topicPosts %}{ "@type": "ListItem", "position": {{ loop.index }}, "url": "https://navyaa.blog{{ p.url }}" }{% if not loop.last %},{% endif %}{% endfor %}
+  ] }
+}
+</script>

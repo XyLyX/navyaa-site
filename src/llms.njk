@@ -17,6 +17,11 @@ Navyaa is organised into four pillars: Love (relationships, longing, heartbreak)
 - [{{ p }}](https://navyaa.blog/{{ p | slugify }}/): essays in the {{ p }} pillar
 {%- endfor %}
 
+## Topic hubs
+{% for c in site.clusters %}
+- [{{ c.name }}](https://navyaa.blog/topics/{{ c.slug }}/): {{ c.intro }}
+{%- endfor %}
+
 ## Essays
 {% for post in collections.posts %}
 - [{{ post.data.title }}](https://navyaa.blog{{ post.url }}): {{ (post.data.meta_description or post.data.excerpt or "") | replace("\n", " ") }}

@@ -5,7 +5,7 @@ layout: base.njk
 {% if secondary_mood %}{% set moods = [mood, secondary_mood] %}{% endif %}
 
 <div class="nvy-article-header">
-	{% if pillar %}<div class="nvy-tag"><a href="/{{ pillar | slugify }}/" class="nvy-link">{{ pillar }}</a></div>{% endif %}
+	{% if pillar %}<div class="nvy-tag"><a href="/{{ pillar | slugify }}/" class="nvy-link">{{ pillar }}</a>{% for c in site.clusters %}{% if c.name == cluster %} &middot; <a href="/topics/{{ c.slug }}/" class="nvy-link">{{ c.name }}</a>{% endif %}{% endfor %}</div>{% endif %}
 	<h1 class="nvy-serif">{{ title }}</h1>
 	{% if subhead %}<p class="subhead">{{ subhead }}</p>{% endif %}
 	<div class="nvy-sans" style="font-size:13px; letter-spacing:0.5px; color: #5F5B55;">
@@ -69,8 +69,9 @@ layout: base.njk
 </div>
 {% endif %}
 
+{% set midSignup %}<aside class="nvy-mid-signup" aria-label="Newsletter sign-up"><div class="nvy-eyebrow">The Navyaa Letter</div><p>If this is landing, you might like the next one in your inbox. One thoughtful email. No noise.</p><form class="nvy-newsletter-row" action="https://app.kit.com/forms/9891568/subscriptions" method="post"><input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" required><button type="submit" class="nvy-btn">SUBSCRIBE</button></form></aside>{% endset %}
 <div class="nvy-article-body nvy-sans">
-	{{ content | safe }}
+	{{ content | midInsert(midSignup) | safe }}
 </div>
 
 {% set shareUrl = "https://navyaa.blog" + page.url %}
@@ -198,7 +199,7 @@ layout: base.njk
 	<p>One thoughtful email. No noise.</p>
 	<form class="nvy-newsletter-row" action="https://app.kit.com/forms/9891568/subscriptions" method="post" style="justify-content:center;">
   <input type="email" name="email_address" placeholder="Your email address" required>
-  <button type="submit" class="nvy-btn" ...>SUBSCRIBE</button>
+  <button type="submit" class="nvy-btn">SUBSCRIBE</button>
 </form>
 </section>
 

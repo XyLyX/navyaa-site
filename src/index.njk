@@ -37,7 +37,7 @@ eleventyExcludeFromCollections: true
 			<div class="nvy-explore-tile" style="display:flex; flex-direction:column; gap:6px;">
 				<h3 class="nvy-serif">{{ p | upper }}</h3>
 				<div class="sub">{{ pillarSubs[p] }}</div>
-				<a href="/{{ p | slugify }}/" class="nvy-link" style="font-size:13px; margin-top:4px;">&rarr;</a>
+				<a href="/{{ p | slugify }}/" class="nvy-link" style="font-size:13px; margin-top:4px;" aria-label="Read essays on {{ p }}">Explore {{ p }} &rarr;</a>
 			</div>
 		</div>
 		{% endfor %}
