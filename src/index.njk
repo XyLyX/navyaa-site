@@ -1,6 +1,8 @@
 ---
 layout: base.njk
 title: Navyaa
+seo_title: "Navyaa: Essays on Love, Self-Worth, Healing & Life"
+meta_description: "Honest personal essays on love, heartbreak, self-worth, overthinking and inner peace. Real thoughts, no filters, by Navvyn."
 permalink: /
 eleventyExcludeFromCollections: true
 ---
@@ -14,7 +16,8 @@ eleventyExcludeFromCollections: true
 	{% if featured.data.image %}<img src="{{ featured.data.image }}" alt="{{ featured.data.title }}">{% endif %}
 	<div class="nvy-hero-scrim"></div>
 	<div class="nvy-hero-content">
-		<h1 class="nvy-serif">{{ featured.data.title }}</h1>
+		<h1 class="nvy-hero-kicker nvy-sans">{{ site.tagline }}</h1>
+		<h2 class="nvy-serif nvy-hero-title">{{ featured.data.title }}</h2>
 		<p>{{ featured.data.excerpt }}</p>
 		<div><a href="{{ featured.url }}" class="nvy-btn">READ THE LATEST &rarr;</a></div>
 	</div>
@@ -61,6 +64,7 @@ eleventyExcludeFromCollections: true
 <section class="nvy-section">
 	<div style="display:flex; align-items:baseline; justify-content:space-between;">
 		<div class="nvy-eyebrow">The Latest</div>
+		<a href="/essays/" class="nvy-link nvy-sans" style="font-size:13px;">View all essays &rarr;</a>
 	</div>
 	<div class="nvy-card-grid">
 		{% for p in latest %}
@@ -80,7 +84,7 @@ eleventyExcludeFromCollections: true
 	<div class="nvy-note-text">
 		<div class="nvy-eyebrow">The Navyaa Note</div>
 		<p class="nvy-serif quote">&ldquo;Sometimes closure is just another word for wanting the other person to agree with your version of the ending.&rdquo;</p>
-		<div class="nvy-sans" style="font-size:13px; color:#77736D;">&mdash; Navyaa</div>
+		<div class="nvy-sans" style="font-size:13px; color: #5F5B55;">&mdash; Navyaa</div>
 	</div>
 	<svg width="150" height="200" viewBox="0 0 150 200" style="flex-shrink:0;">
 		<path d="M75 20 C75 80 60 120 75 190" stroke="#3F4738" stroke-width="1.5" fill="none"/>

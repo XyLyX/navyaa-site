@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: All Essays
+seo_title: "All Essays | Navyaa"
+meta_description: "Every Navyaa essay in one place: honest writing on love, heartbreak, self-worth, overthinking and inner peace."
+permalink: /essays/
+eleventyExcludeFromCollections: true
+---
+<section class="nvy-section" style="max-width:860px; margin:0 auto;">
+	<div class="nvy-eyebrow">The Archive</div>
+	<h1 class="nvy-serif" style="font-size:44px; line-height:1.15;">All Essays</h1>
+	<p class="nvy-sans" style="color:#5F5B55; font-size:15px;">{{ collections.posts.length }} essays on {% for p in pillars %}<a href="/{{ p | slugify }}/" class="nvy-link">{{ p }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+	<div>
+	{% set lastYear = "" %}
+	{% for post in collections.posts %}
+		{% set y = post.date | dateFmt("yyyy") %}
+		{% if y != lastYear %}<h2 class="nvy-serif nvy-archive-year">{{ y }}</h2>{% set lastYear = y %}{% endif %}
+		<a class="nvy-archive-row nvy-sans" href="{{ post.url }}">
+			<span class="date">{{ post.date | dateFmt("LLL d") | upper }}</span>
+			<span class="title nvy-serif">{{ post.data.title }}</span>
+			<span class="nvy-tag">{{ post.data.pillar }}</span>
+		</a>
+	{% endfor %}
+	</div>
+</section>

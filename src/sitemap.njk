@@ -7,13 +7,14 @@ eleventyExcludeFromCollections: true
   <url><loc>https://navyaa.blog/</loc></url>
   <url><loc>https://navyaa.blog/about/</loc></url>
   <url><loc>https://navyaa.blog/start-here/</loc></url>
+  <url><loc>https://navyaa.blog/essays/</loc></url>
 {%- for pillar in pillars %}
   <url><loc>https://navyaa.blog/{{ pillar | lower }}/</loc></url>
 {%- endfor %}
 {%- for post in collections.posts %}
   <url>
     <loc>https://navyaa.blog{{ post.url }}</loc>
-    {% if post.date %}<lastmod>{{ post.date.toISOString() }}</lastmod>{% endif %}
+    {% if post.data.updated and post.data.updated.toISOString %}<lastmod>{{ post.data.updated.toISOString() }}</lastmod>{% elif post.date %}<lastmod>{{ post.date.toISOString() }}</lastmod>{% endif %}
   </url>
 {%- endfor %}
 </urlset>

@@ -1,0 +1,27 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Navyaa
+
+> {{ site.tagline }}. Navyaa is an independent publication of personal essays by {{ site.author }}, written in a reflective, first-person voice. Essays draw on lived experience, not clinical or professional advice.
+
+Navyaa is organised into four pillars: Love (relationships, longing, heartbreak), Self (self-worth, boundaries, overthinking), Life (everyday meaning, change, family) and Soul (faith, stillness, inner peace).
+
+## Key pages
+
+- [Start Here](https://navyaa.blog/start-here/): the best entry point for new readers
+- [About](https://navyaa.blog/about/): who writes Navyaa and why
+- [All Essays](https://navyaa.blog/essays/): full archive
+{%- for p in pillars %}
+- [{{ p }}](https://navyaa.blog/{{ p | slugify }}/): essays in the {{ p }} pillar
+{%- endfor %}
+
+## Essays
+{% for post in collections.posts %}
+- [{{ post.data.title }}](https://navyaa.blog{{ post.url }}): {{ (post.data.meta_description or post.data.excerpt or "") | replace("\n", " ") }}
+{%- endfor %}
+
+## Optional
+
+- [RSS feed](https://navyaa.blog/feed.xml)

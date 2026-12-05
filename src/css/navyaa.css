@@ -38,7 +38,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-wrap { width: 100%; max-width: 1440px; margin: 0 auto; background: #F7F4EE; }
 .nvy-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 .nvy-sans { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
-.nvy-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 2.5px; color: #77736D; text-transform: uppercase; }
+.nvy-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 2.5px; color: #5F5B55; text-transform: uppercase; }
 .nvy-tag { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6E3035; font-weight: 600; }
 .nvy-link { color: #6E3035; }
 .nvy-link:hover { color: #4a1f23; }
@@ -63,19 +63,20 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-footer { padding: 56px; display: flex; flex-direction: column; gap: 28px; border-top: 1px solid #D8D1C8; }
 .nvy-footer-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
 .nvy-footer-nav { display: flex; gap: 24px; flex-wrap: wrap; }
-.nvy-footer-nav a { font-size: 13px; color: #77736D; }
+.nvy-footer-nav a { font-size: 13px; color: #5F5B55; }
 .nvy-footer-social-col { display: flex; flex-direction: column; gap: 14px; }
 .nvy-footer-social { display: flex; gap: 16px; }
-.nvy-footer-contact { font-size: 13px; color: #77736D; }
+.nvy-footer-contact { font-size: 13px; color: #5F5B55; }
 .nvy-footer-contact:hover { color: #6E3035; }
-.nvy-footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #77736D; padding-top: 24px; border-top: 1px solid #D8D1C8; }
+.nvy-footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #5F5B55; padding-top: 24px; border-top: 1px solid #D8D1C8; }
 
 /* ---------- Hero ---------- */
 .nvy-hero { position: relative; width: 100%; height: 640px; overflow: hidden; }
 .nvy-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nvy-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,21,21,0.72) 0%, rgba(21,21,21,0.38) 45%, rgba(21,21,21,0.08) 75%); }
 .nvy-hero-content { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 56px; max-width: 640px; }
-.nvy-hero-content h1 { font-size: 56px; line-height: 1.12; color: #F7F4EE; }
+.nvy-hero-kicker { font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #E9DDD5; line-height: 1.5; }
+.nvy-hero-content .nvy-hero-title { font-size: 56px; line-height: 1.12; color: #F7F4EE; }
 .nvy-hero-content p { font-size: 16px; line-height: 1.6; color: #E9DDD5; max-width: 440px; }
 
 /* ---------- Explore grid ---------- */
@@ -84,7 +85,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-explore-tile-img { position: relative; width: 100%; height: 150px; overflow: hidden; background: linear-gradient(150deg, #77736D 0%, #151515 100%); }
 .nvy-explore-tile-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nvy-explore-tile h3 { font-size: 19px; font-weight: 600; letter-spacing: 1px; }
-.nvy-explore-tile .sub { font-size: 13px; line-height: 1.7; color: #77736D; }
+.nvy-explore-tile .sub { font-size: 13px; line-height: 1.7; color: #5F5B55; }
 
 /* ---------- Featured essay band ---------- */
 .nvy-featured { display: flex; width: 100%; min-height: 480px; flex-wrap: wrap; }
@@ -100,8 +101,8 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nvy-card h3 { font-size: 22px; font-weight: 600; line-height: 1.3; }
 .nvy-card:hover h3 { color: #6E3035; }
-.nvy-card p { font-size: 14px; line-height: 1.65; color: #77736D; }
-.nvy-card .meta { font-size: 12px; color: #77736D; }
+.nvy-card p { font-size: 14px; line-height: 1.65; color: #5F5B55; }
+.nvy-card .meta { font-size: 12px; color: #5F5B55; }
 
 /* ---------- Navyaa note ---------- */
 .nvy-note { display: flex; align-items: center; width: 100%; min-height: 280px; background: #E9DDD5; padding: 48px 56px; gap: 40px; flex-wrap: wrap; }
@@ -145,7 +146,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 /* ---------- Single article ---------- */
 .nvy-article-header { max-width: 760px; margin: 0 auto; padding: 72px 56px 40px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .nvy-article-header h1 { font-size: 48px; line-height: 1.18; }
-.nvy-article-header .subhead { font-size: 19px; font-style: italic; color: #77736D; font-family: 'Cormorant Garamond', Georgia, serif; }
+.nvy-article-header .subhead { font-size: 19px; font-style: italic; color: #5F5B55; font-family: 'Cormorant Garamond', Georgia, serif; }
 .nvy-article-hero { position: relative; max-width: 1080px; margin: 0 auto; width: calc(100% - 112px); height: 520px; overflow: hidden; }
 .nvy-article-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nvy-article-body { max-width: 720px; margin: 0 auto; padding: 56px 56px 24px; font-size: 17px; line-height: 1.85; }
@@ -172,7 +173,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-like-btn.is-liked { background: #6E3035; border-color: #6E3035; color: #F7F4EE; }
 .nvy-like-btn.is-liked svg { fill: #F7F4EE; stroke: #F7F4EE; }
 .nvy-share { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.nvy-share-label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #77736D; margin-right: 2px; }
+.nvy-share-label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #5F5B55; margin-right: 2px; }
 .nvy-share-icon {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D8D1C8; background: none;
@@ -190,9 +191,9 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-comments-list { display: flex; flex-direction: column; gap: 22px; margin-bottom: 30px; }
 .nvy-comment { border-bottom: 1px solid #D8D1C8; padding-bottom: 18px; }
 .nvy-comment .name { font-size: 14px; font-weight: 600; color: #151515; }
-.nvy-comment .date { font-size: 12px; color: #77736D; margin-left: 8px; }
+.nvy-comment .date { font-size: 12px; color: #5F5B55; margin-left: 8px; }
 .nvy-comment .text { font-size: 15px; line-height: 1.7; color: #151515; margin-top: 6px; white-space: pre-wrap; }
-.nvy-comments-empty { font-size: 14px; color: #77736D; font-style: italic; }
+.nvy-comments-empty { font-size: 14px; color: #5F5B55; font-style: italic; }
 .nvy-comment-form { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
 .nvy-comment-form input[type="text"], .nvy-comment-form textarea {
   padding: 13px 16px; border: 1px solid #D8D1C8; border-radius: 2px; font-size: 14px;
@@ -221,7 +222,7 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
 .nvy-cta-band h2 { font-size: 28px; color: #F7F4EE; }
 
 /* ---------- Navyaa Intelligence badges (front-end, optional) ---------- */
-.nvy-mood-chip { display: inline-block; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #77736D; border: 1px solid #D8D1C8; border-radius: 20px; padding: 4px 12px; }
+.nvy-mood-chip { display: inline-block; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #5F5B55; border: 1px solid #D8D1C8; border-radius: 20px; padding: 4px 12px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -235,6 +236,17 @@ button, input { font-family: 'DM Sans', Helvetica, Arial, sans-serif; }
   .nvy-explore-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .nvy-card-grid { grid-template-columns: 1fr; }
   .nvy-older-grid { grid-template-columns: 1fr; }
-  .nvy-hero-content h1 { font-size: 38px; }
+  .nvy-hero-content .nvy-hero-title { font-size: 38px; }
   .nvy-featured-text, .nvy-featured-img, .nvy-most-read, .nvy-why, .nvy-newsletter-img, .nvy-newsletter-form { flex: 1 1 100%; }
 }
+
+/* Key takeaway callout */
+.nvy-takeaway { max-width: 720px; margin: 8px auto 32px; padding: 20px 24px; background: #EFE9E0; border-left: 3px solid #6E3035; }
+.nvy-takeaway p { margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: #151515; }
+/* Essays archive */
+.nvy-archive-year { font-size: 28px; margin: 40px 0 12px; }
+.nvy-archive-row { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #D8D1C8; }
+.nvy-archive-row .date { font-size: 12px; color: #5F5B55; min-width: 64px; }
+.nvy-archive-row .title { font-size: 19px; flex: 1; }
+.nvy-archive-row:hover .title { color: #6E3035; }
+@media (max-width: 720px) { .nvy-archive-row { flex-wrap: wrap; } }

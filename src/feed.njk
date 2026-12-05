@@ -3,15 +3,28 @@ permalink: /feed.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
 <title>Navyaa</title>
 <link>https://navyaa.blog/</link>
 <atom:link href="https://navyaa.blog/feed.xml" rel="self" type="application/rss+xml" />
-<description>The human side of relationships, emotions and becoming yourself.</description>
+<description>{{ site.tagline }}.</description>
 <language>en</language>
-{%- for post in collections.posts %}
-{% include "feed-item.njk" %}
+<image><url>https://navyaa.blog/images/logo.png</url><title>Navyaa</title><link>https://navyaa.blog/</link></image>
+{%- for post in collections.posts | slice(0, 20) %}
+{%- set pic = post.data.image %}{% set picUrl = "" %}
+{%- if pic %}{% set picUrl = pic if pic.startsWith("http") else "https://navyaa.blog" + pic %}{% endif %}
+<item>
+  <title>{{ post.data.title }}</title>
+  <link>https://navyaa.blog{{ post.url }}</link>
+  <guid isPermaLink="true">https://navyaa.blog{{ post.url }}</guid>
+  <dc:creator>{{ site.author }}</dc:creator>
+  <category>{{ post.data.pillar }}</category>
+  {% if post.date %}<pubDate>{{ post.date.toUTCString() }}</pubDate>{% endif %}
+  <description><![CDATA[{{ post.data.meta_description or post.data.excerpt }}]]></description>
+  <content:encoded><![CDATA[{% if picUrl %}<p><img src="{{ picUrl }}" alt="{{ post.data.title }}" /></p>{% endif %}{{ post.templateContent | replace('href="/', 'href="https://navyaa.blog/') | replace('src="/', 'src="https://navyaa.blog/') | safe }}<p><a href="https://navyaa.blog{{ post.url }}">Read on Navyaa</a></p>]]></content:encoded>
+  {% if picUrl %}<media:content url="{{ picUrl }}" medium="image" />{% endif %}
+</item>
 {%- endfor %}
 </channel>
 </rss>

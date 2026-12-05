@@ -67,7 +67,7 @@ title: "{{ pillar }}"
 		<a href="{{ p.url }}" style="display:flex; flex-direction:column; gap:10px;">
 			<div class="thumb">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.title }}">{% endif %}</div>
 			<h4 class="nvy-serif">{{ p.data.title }}</h4>
-			<div class="nvy-sans" style="font-size:11.5px; color:#77736D;">{{ p.date | dateFmt("LLLL d, yyyy") }}</div>
+			<div class="nvy-sans" style="font-size:11.5px; color: #5F5B55;">{{ p.date | dateFmt("LLLL d, yyyy") }}</div>
 		</a>
 		{% endfor %}
 	</div>

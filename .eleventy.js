@@ -77,6 +77,15 @@ module.exports = function (eleventyConfig) {
   // site uses it.
   eleventyConfig.addFilter("slice", (arr, start, end) => (arr || []).slice(start, end));
 
+  // Related essays: same cluster first, then same pillar, newest first.
+  eleventyConfig.addFilter("related", (posts, url, cluster, pillar, n = 3) => {
+    const others = (posts || []).filter((p) => p.url !== url);
+    const real = cluster && !["None", "null"].includes(String(cluster));
+    const sameCluster = real ? others.filter((p) => p.data.cluster === cluster) : [];
+    const samePillar = others.filter((p) => p.data.pillar === pillar && !sameCluster.includes(p));
+    return sameCluster.concat(samePillar).slice(0, n);
+  });
+
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*.md")
       .filter((p) => !p.data.draft)
