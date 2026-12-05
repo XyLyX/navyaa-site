@@ -85,6 +85,30 @@ async function optimiseImg(tag, isFirst) {
 }
 
 module.exports = function (eleventyConfig) {
+  // Share-preview images: copy any remote (old WordPress) image to /img/ as a 1200px JPEG
+  // and return its absolute navyaa.blog URL. Falls back to the original URL if the copy fails.
+  eleventyConfig.addNunjucksAsyncFilter("selfHost", async (src, cb) => {
+    try {
+      const s = String(src || "");
+      if (!s.startsWith("http") || s.startsWith("https://navyaa.blog")) {
+        return cb(null, s.startsWith("http") ? s : "https://navyaa.blog" + s);
+      }
+      const nameBase = (slugify(path.basename(s).replace(/\.[a-z]+$/i, "")) || "image").slice(0, 60);
+      const meta = await Image(s, {
+        widths: [1200],
+        formats: ["jpeg"],
+        outputDir: "_site/img/",
+        urlPath: "/img/",
+        cacheOptions: { duration: "30d" },
+        filenameFormat: (id, x, width, format) => `share-${nameBase}-${id.slice(0, 6)}-${width}.${format}`,
+      });
+      cb(null, "https://navyaa.blog" + meta.jpeg[0].url);
+    } catch (e) {
+      console.warn(`[share-img] kept original for ${src}: ${e.message}`);
+      cb(null, src);
+    }
+  });
+
   eleventyConfig.addTransform("optimise-images", async function (content) {
     if (!(this.page.outputPath || "").endsWith(".html") || (this.page.outputPath || "").includes("/admin/")) return content;
     const tags = content.match(/<img\b[^>]*>/g);

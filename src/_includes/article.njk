@@ -26,7 +26,7 @@ layout: base.njk
   "@type": "BlogPosting",
   "headline": "{{ seo_title or title }}",
   "description": "{{ meta_description or excerpt }}",
-  {% set schemaImg = image or '/images/default-og-image.jpg' %}"image": "{% if '://' in schemaImg %}{{ schemaImg }}{% else %}https://navyaa.blog{{ schemaImg }}{% endif %}",
+  {% set schemaImg = (image or '/images/default-og-image.jpg') | selfHost %}"image": "{{ schemaImg }}",
   {% if date %}
   {% if date and date.toISOString %}
   "datePublished": "{{ date.toISOString() }}",
